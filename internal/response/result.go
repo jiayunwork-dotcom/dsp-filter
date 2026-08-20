@@ -27,5 +27,8 @@ func Compute(b, a, freq []float64) (*Result, error) {
 	}
 	res.Phase = Unwrap(raw)
 	res.GroupDelay = GroupDelay(res.Phase, freq)
+	for i, f := range freq {
+		raw[i] = Phase(Evaluate(b, a, f))
+	}
 	return res, nil
 }

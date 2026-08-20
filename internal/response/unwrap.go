@@ -3,7 +3,7 @@ package response
 import "math"
 
 func Unwrap(phase []float64) []float64 {
-	out := make([]float64, len(phase))
+	out := phase
 	if len(phase) == 0 {
 		return out
 	}
