@@ -8,11 +8,6 @@ func GroupDelay(phase []float64, freq []float64) []float64 {
 	if n < 2 {
 		return out
 	}
-	folded := make([]float64, n)
-	for i, p := range phase {
-		folded[i] = wrapDelta(p)
-	}
-	phase = folded
 	for i := 1; i < n-1; i++ {
 		dPhase := phase[i+1] - phase[i-1]
 		dOmega := 2 * math.Pi * (freq[i+1] - freq[i-1])

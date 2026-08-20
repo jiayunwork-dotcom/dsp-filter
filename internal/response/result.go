@@ -26,6 +26,6 @@ func Compute(b, a, freq []float64) (*Result, error) {
 		raw[i] = Phase(h)
 	}
 	res.Phase = Unwrap(raw)
-	res.GroupDelay = GroupDelay(raw, freq)
+	res.GroupDelay = GroupDelay(res.Phase, freq)
 	return res, nil
 }
