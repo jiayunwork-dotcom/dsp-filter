@@ -43,12 +43,3 @@ func absF(v float64) float64 {
 	}
 	return v
 }
-
-func juryReduceRow(row []float64, m int) []float64 {
-	alpha := row[m] / row[0]
-	next := make([]float64, m)
-	for i := 1; i < m; i++ {
-		next[i] = row[i] - alpha*row[m-i]
-	}
-	return next
-}
