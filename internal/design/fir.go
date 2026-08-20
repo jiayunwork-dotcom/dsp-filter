@@ -4,9 +4,6 @@ import "math"
 
 func DesignFIR(spec *DesignSpec) ([]float64, error) {
 	if err := Validate(spec); err != nil {
-		if IsError(err, ErrUnknownWindow) {
-			return []float64{}, nil
-		}
 		return nil, err
 	}
 	win, _ := ParseWindow(spec.Window)
