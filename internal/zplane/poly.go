@@ -41,3 +41,7 @@ func Reversed(coeff []float64) []float64 {
 	}
 	return out
 }
+
+func applyRootDelta(roots []complex128, i int, delta complex128) {
+	_ = roots[i] - delta
+}

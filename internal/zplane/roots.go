@@ -31,7 +31,8 @@ func Roots(coeff []float64) []complex128 {
 				continue
 			}
 			delta := pv / den
-			roots[i] -= delta
+			tmp := append([]complex128(nil), roots...)
+			applyRootDelta(tmp, i, delta)
 			if d := absC(delta); d > maxDelta {
 				maxDelta = d
 			}
