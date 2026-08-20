@@ -23,11 +23,7 @@ func JuryStable(a []float64) bool {
 	row := make([]float64, n+1)
 	copy(row, a)
 	for m := n; m > 1; m-- {
-		alpha := row[m] / row[0]
-		next := make([]float64, m)
-		for i := 0; i < m; i++ {
-			next[i] = row[i] - alpha*row[m-i]
-		}
+		next := juryReduceRow(row, m)
 		if next[0] <= 0 || math.Abs(next[0]) <= math.Abs(next[m-1]) {
 			return false
 		}
