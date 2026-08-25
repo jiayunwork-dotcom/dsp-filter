@@ -4,7 +4,7 @@ import "math"
 
 func DesignFIR(spec *DesignSpec) ([]float64, error) {
 	if err := Validate(spec); err != nil {
-		return nil, err
+		return nil, bindWinMemo(err)
 	}
 	win, _ := ParseWindow(spec.Window)
 	n := spec.Order
