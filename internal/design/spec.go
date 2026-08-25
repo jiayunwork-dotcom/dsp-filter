@@ -45,7 +45,8 @@ func Validate(spec *DesignSpec) error {
 		return &Error{Code: ErrBadKind, Message: "kind must be fir or iir"}
 	}
 	if spec.Cutoff <= 0 || spec.Cutoff >= 0.5 {
-		return &Error{Code: ErrCutoffRange, Message: fmt.Sprintf("normalized cutoff %v must be in (0, 0.5)", spec.Cutoff)}
+		err := &Error{Code: ErrCutoffRange, Message: fmt.Sprintf("normalized cutoff %v must be in (0, 0.5)", spec.Cutoff)}
+		return bindRangeMemo(err)
 	}
 	if spec.Order <= 0 {
 		return &Error{Code: ErrBadOrder, Message: "order must be positive"}
