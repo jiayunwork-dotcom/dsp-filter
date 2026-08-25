@@ -14,6 +14,7 @@ func DesignFIR(spec *DesignSpec) ([]float64, error) {
 	for i := 0; i < taps; i++ {
 		b[i] = idealLowpass(float64(i)-mid, spec.Cutoff) * win.Sample(i, taps)
 	}
+	b = HoldTapLive(b)
 	return b, nil
 }
 
