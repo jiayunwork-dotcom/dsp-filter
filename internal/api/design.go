@@ -35,5 +35,7 @@ func (s *Server) handleDesign(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, statusOf(err), codeOf(err), err.Error())
 		return
 	}
+	f = design.HoldFilterLive(f)
+	f = HoldDesignLive(f)
 	writeJSON(w, http.StatusOK, f)
 }
