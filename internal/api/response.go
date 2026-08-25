@@ -37,5 +37,7 @@ func (s *Server) handleResponse(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, statusOf(err), codeOf(err), err.Error())
 		return
 	}
+	res = response.HoldCurveLive(res)
+	res = HoldRespLive(res)
 	writeJSON(w, http.StatusOK, res)
 }
