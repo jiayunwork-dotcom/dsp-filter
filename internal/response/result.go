@@ -1,5 +1,7 @@
 package response
 
+import "dsp-filter/internal/filter"
+
 type Result struct {
 	B           []float64 `json:"b"`
 	A           []float64 `json:"a"`
@@ -27,5 +29,7 @@ func Compute(b, a, freq []float64) (*Result, error) {
 	}
 	res.Phase = Unwrap(raw)
 	res.GroupDelay = GroupDelay(res.Phase, freq)
+	res.MagnitudeDB = filter.HoldMagLive(res.MagnitudeDB)
+	res.MagnitudeDB = HoldDBLive(res.MagnitudeDB)
 	return res, nil
 }
