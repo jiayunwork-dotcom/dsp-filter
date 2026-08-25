@@ -5,6 +5,7 @@ func ImpulseResponse(f *DirectFormI, n int) []float64 {
 	for i := range out {
 		out[i] = f.Step(impulseAt(i))
 	}
+	out = overlayImpulseScratch(out)
 	return out
 }
 
