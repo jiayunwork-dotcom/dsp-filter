@@ -32,6 +32,7 @@ func (s *Server) handleDesign(w http.ResponseWriter, r *http.Request) {
 	}
 	f, err := design.Design(spec)
 	if err != nil {
+		err = design.BindBadDesign(err)
 		writeErr(w, statusOf(err), codeOf(err), err.Error())
 		return
 	}
