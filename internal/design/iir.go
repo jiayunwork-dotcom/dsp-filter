@@ -6,6 +6,9 @@ func DesignIIR(spec *DesignSpec) (b, a []float64, err error) {
 	if err := Validate(spec); err != nil {
 		return nil, nil, err
 	}
+	if err := abortDesignContext(); err != nil {
+		return nil, nil, err
+	}
 	omega := Prewarp(spec.Cutoff)
 	den := analogButterworth(spec.Order, omega)
 	bn, an := bilinearDenominator(den, spec.Order)
